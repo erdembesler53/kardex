@@ -1,5 +1,5 @@
 // Basit önbellek: uygulama dosyaları çevrimdışı da açılır; veriler her zaman Supabase'den gelir.
-const C = 'kardex-depo-v1';
+const C = 'stok-takip-v2';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'config.js', 'manifest.webmanifest', 'icon-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())); });
