@@ -164,7 +164,7 @@ function renderResults(){
 /* ---------- çizim ---------- */
 function shell(){
   $('#root').innerHTML='<div class="wrap">'+
-  '<header class="hd"><div class="brand"><span class="k">STOK</span><span class="r">TAKİP</span><small>KARDEX · Atölye · Kalıp · Çelik</small></div><div class="stat" id="stat"></div><button class="ic" data-act="settings" aria-label="Ayarlar">⚙</button></header>'+
+  '<header class="hd"><div class="brand"><span class="k">ENVANTER</span><small>KARDEX · Atölye · Kalıp · Çelik</small></div><div class="stat" id="stat"></div><button class="ic" data-act="settings" aria-label="Ayarlar">⚙</button></header>'+
   '<div id="banner"></div>'+
   '<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Parça veya adres ara… (rulman, B-01-05-01)" autocomplete="off" enterkeyhint="search"><div id="results"></div></div>'+
   '<nav class="tabs" id="tabs"></nav><main id="main"></main>'+
@@ -1280,10 +1280,10 @@ document.addEventListener('click',function(e){
 
 /* ---------- başlat ---------- */
 function showSetup(){
-  document.getElementById('root').innerHTML='<div class="wrap"><div class="card login"><div class="brand"><span class="k">STOK</span><span class="r">TAKİP</span></div><h2>Kurulum tamamlanmadı</h2><p class="sub"><b>config.js</b> dosyasına Supabase proje adresinizi (Project URL) ve anon anahtarınızı yazın, sonra sayfayı yenileyin.</p></div></div>';
+  document.getElementById('root').innerHTML='<div class="wrap"><div class="card login"><div class="brand"><span class="k">ENVANTER</span></div><h2>Kurulum tamamlanmadı</h2><p class="sub"><b>config.js</b> dosyasına Supabase proje adresinizi (Project URL) ve anon anahtarınızı yazın, sonra sayfayı yenileyin.</p></div></div>';
 }
 function showLogin(){
-  document.getElementById('root').innerHTML='<div class="wrap"><form class="card login" id="lf"><div class="brand"><span class="k">STOK</span><span class="r">TAKİP</span><small>KARDEX · Atölye · Kalıp · Çelik</small></div>'+
+  document.getElementById('root').innerHTML='<div class="wrap"><form class="card login" id="lf"><div class="brand"><span class="k">ENVANTER</span><small>KARDEX · Atölye · Kalıp · Çelik</small></div>'+
   '<label>E-posta<input id="le" type="email" autocomplete="username" required></label><label>Şifre<input id="lp" type="password" autocomplete="current-password" required></label>'+
   '<button class="pri" style="width:100%;margin-top:14px" id="lb">Giriş yap</button><p class="sub" id="lm"></p></form></div><div id="toast"></div>';
   document.getElementById('lf').addEventListener('submit',function(e){e.preventDefault();var b=$('#lb');b.disabled=true;b.textContent='Giriş yapılıyor…';
