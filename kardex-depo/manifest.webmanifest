@@ -1,7 +1,7 @@
 {
   "id": "stok-takip",
-  "name": "STOK TAKİP",
-  "short_name": "STOK TAKİP",
+  "name": "STOK",
+  "short_name": "STOK",
   "description": "KARDEX · Atölye · Kalıp · Çelik stok takibi",
   "start_url": "./",
   "scope": "./",
