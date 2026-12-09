@@ -186,12 +186,16 @@ function renderBanner(){
   el.innerHTML=!online?'<div class="banner">Sunucuya ulaşılamıyor'+(lastErr?' ('+esc(lastErr)+')':'')+'. Son kaydedilen veriler gösteriliyor.<button data-act="reload">Yeniden dene</button></div>':'';
 }
 function renderTabs(){
-  var h='';CABS.forEach(function(c){h+='<button class="tab '+(ui.view==='k'&&ui.c===c?'on':'')+'" data-act="tab" data-c="'+c+'">KARDEX '+c+'<small>'+esc(cab(c).name)+' · '+esc(cab(c).desc)+'</small></button>'});
+  var h='<button class="tab '+(ui.view==='k'?'on':'')+'" data-act="tab" data-c="K">KARDEX<small>A · B</small></button>';
   h+='<button class="tab '+(ui.view==='a'?'on':'')+'" data-act="tab" data-c="ATL">ATÖLYE<small>'+S.atl.length+' kalem</small></button>';
   h+='<button class="tab '+(ui.view==='m'?'on':'')+'" data-act="tab" data-c="KLP">KALIP<small>'+S.klp.length+' kalıp</small></button>';
   h+='<button class="tab '+(ui.view==='c'?'on':'')+'" data-act="tab" data-c="CLK">ÇELİK<small>'+S.pal.length+' palet</small></button>';
-  h+='<button class="tab '+(ui.view==='l'?'on':'')+'" data-act="tab" data-c="">Liste<small>tüm stok</small></button>';
+  h+='<button class="tab '+(ui.view==='l'?'on':'')+'" data-act="tab" data-c="">LİSTE<small>tüm stok</small></button>';
   $('#tabs').innerHTML=h;
+}
+function subTabsHtml(){
+  var h='<nav class="subtabs">';CABS.forEach(function(c){h+='<button class="stab '+(ui.c===c?'on':'')+'" data-act="tab" data-c="'+c+'"><b>KARDEX '+c+'</b><small>'+esc(cab(c).name)+' · '+esc(cab(c).desc)+'</small></button>'});
+  return h+'</nav>';
 }
 function renderMain(){
   renderTabs();var hp=document.querySelector('.help');if(hp)hp.hidden=ui.view!=='k';
@@ -199,7 +203,7 @@ function renderMain(){
   if(ui.view==='a'){renderAtl();return}
   if(ui.view==='c'){renderClk();return}
   if(ui.view==='m'){renderKlp();return}
-  $('#main').innerHTML='<div class="machine"><div class="card carwrap"><div class="ttl"><span>Döner raf sistemi</span><span>'+N()+' raf</span></div><div id="car"></div><div class="cardesc" id="cardesc"></div></div><section class="card open" id="open"></section></div>';
+  $('#main').innerHTML=subTabsHtml()+'<div class="machine"><div class="card carwrap"><div class="ttl"><span>Döner raf sistemi</span><span>'+N()+' raf</span></div><div id="car"></div><div class="cardesc" id="cardesc"></div></div><section class="card open" id="open"></section></div>';
   renderCar(0);renderOpen();renderCarDesc();
 }
 function renderCar(dir){
@@ -1179,7 +1183,7 @@ function klpCsv(){var rows=[['Kalıp kodu','Kalıp adı','Durum','Raf yeri','Mak
 document.addEventListener('click',function(e){
   var el=e.target.closest('[data-act]');if(!el)return;var a=el.dataset.act,k=el.dataset.k,p;
   if(a==='ovclose'){if(e.target===el)closeModal();return}
-  if(a==='tab'){var c=el.dataset.c;if(timer){clearTimeout(timer);timer=null;anim=null}if(c==='ATL')ui.view='a';else if(c==='CLK')ui.view='c';else if(c==='KLP')ui.view='m';else if(c){ui.view='k';ui.c=c}else ui.view='l';ui.col=null;saveUi();renderMain()}
+  if(a==='tab'){var c=el.dataset.c;if(timer){clearTimeout(timer);timer=null;anim=null}if(c==='K')ui.view='k';else if(c==='ATL')ui.view='a';else if(c==='CLK')ui.view='c';else if(c==='KLP')ui.view='m';else if(c){ui.view='k';ui.c=c}else ui.view='l';ui.col=null;saveUi();renderMain()}
   else if(a==='goto'){ui.col=null;goTo(ui.c,+el.dataset.s)}
   else if(a==='step')goTo(ui.c,wrap(ui.cur[ui.c]+(+el.dataset.d)));
   else if(a==='edit'){if(anim)return;ui.hl=k;ui.col=null;renderOpen();openEdit(k)}

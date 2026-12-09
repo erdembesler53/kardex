@@ -1,13 +1,16 @@
 {
-  "name": "STOK TAKİP — KARDEX · Atölye · Kalıp · Çelik",
+  "id": "stok-takip",
+  "name": "STOK TAKİP",
   "short_name": "STOK TAKİP",
+  "description": "KARDEX · Atölye · Kalıp · Çelik stok takibi",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#e8ecf0",
-  "theme_color": "#1d6fd8",
+  "theme_color": "#122642",
   "icons": [
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+    {"src": "stok-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "stok-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "stok-icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ]
 }
