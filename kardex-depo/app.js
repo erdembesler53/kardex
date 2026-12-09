@@ -53,18 +53,23 @@ function fail(e){lastErr=errMsg(e);toast('Hata: '+lastErr);renderStat();renderBa
 function logH(adres,islem,detay,urun){if(!sb)return;var o={adres:adres,islem:islem,detay:detay||null,kullanici:user&&user.email};if(urun)o.urun=urun;sb.from(TH).insert(o).then(function(){},function(){})}
 function rpc(fn,args){return track(sb.rpc(fn,args)).then(function(r){return r.data})}
 function infoRow(k,o){var x=k.split('-');return {adres:k,dolap:x[0],raf:+x[1],satir:+x[2],sira:+x[3],musteri:o.cust||null,onay_tarihi:o.appr||null,notlar:o.note||null,guncelleyen:user&&user.email,guncelleme:new Date().toISOString()}}
+// Supabase tek istekte en fazla 1000 satır döndürür; büyük tabloları sayfa sayfa çekiyoruz.
+function allRows(tbl,cols,ord){var out=[],P=1000;
+  function page(from){var q=sb.from(tbl).select(cols||'*');(ord||['id']).forEach(function(o){var d=o.charAt(0)==='-';q=q.order(d?o.slice(1):o,{ascending:!d})});
+    return q.range(from,from+P-1).then(function(r){if(r.error)return {data:null,error:r.error};out=out.concat(r.data||[]);return (r.data||[]).length<P?{data:out,error:null}:page(from+P)})}
+  return page(0)}
 function fetchData(){
   return Promise.all([
-    sb.from(TB).select('adres,musteri,onay_tarihi,notlar,guncelleyen,guncelleme').limit(10000),
-    sb.from(TS).select('*').limit(20000),
+    allRows(TB,'adres,musteri,onay_tarihi,notlar,guncelleyen,guncelleme',['adres']),
+    allRows(TS,'*',['adres','urun']),
     sb.from('kardex_ayarlar').select('ayar').eq('id',1).maybeSingle(),
-    sb.from(TD).select('*').limit(10000),
-    sb.from('atolye_stok').select('*').limit(20000),
-    sb.from('atolye_hurda').select('*').order('zaman',{ascending:false}).limit(5000),
-    sb.from('celik_palet').select('*').order('no'),
-    sb.from('celik_parca').select('*').limit(20000),
-    sb.from('kalip').select('*').limit(10000),
-    sb.from('kalip_urun').select('*').limit(30000)
+    allRows(TD),
+    allRows('atolye_stok'),
+    allRows('atolye_hurda','*',['-zaman','id']),
+    allRows('celik_palet','*',['no']),
+    allRows('celik_parca'),
+    allRows('kalip'),
+    allRows('kalip_urun')
   ]).then(function(r){
     var dm={};if(r[3]&&!r[3].error&&r[3].data)r[3].data.forEach(function(x){(dm[x.urun]=dm[x.urun]||[]).push(x)});
     Object.keys(dm).forEach(function(u){dm[u].sort(function(a,b){return a.zaman<b.zaman?1:-1})});S.docs=dm;
@@ -406,7 +411,7 @@ function download(csv,fn){
 function today(){return new Date().toISOString().slice(0,10)}
 function exportCSV(){download(toCSV(),'kardex-stok-'+today()+'.csv')}
 function exportHist(){
-  track(sb.from(TH).select('*').order('zaman',{ascending:false}).limit(20000)).then(function(r){
+  track(allRows(TH,'*',['-zaman','-id'])).then(function(r){
     var rows=[['Tarih','Adres','Ürün','İşlem','Miktar','Kalan','Açıklama','Kullanıcı']];
     r.data.forEach(function(x){rows.push([new Date(x.zaman).toLocaleString('tr-TR'),x.adres,x.urun||'',x.islem,x.miktar==null?'':String(x.miktar).replace('.',','),x.bakiye==null?'':String(x.bakiye).replace('.',','),x.detay||'',x.kullanici||''])});
     download(rows.map(csvLine).join('\r\n'),'kardex-hareketler-'+today()+'.csv');
